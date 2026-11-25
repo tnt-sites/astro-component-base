@@ -123,7 +123,10 @@ collections_config:
             uploads: src/assets/images
       tags:
         type: array
-        comment: Tags relevant to this post's content.
+        comment: Tags for this post. The Word doc's Focus Keyword line becomes one tag. WordPress stores that line in Yoast instead.
+      tags[*]:
+        type: text
+        comment: One tag.
   data:
     path: src/data
     glob:
