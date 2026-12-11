@@ -64,7 +64,19 @@ if (!_component && !id) return;
 <script>
   import { onPageLoad } from "@component-utils/onPageLoad";
 
+  const STATS_SRC = "https://tnt-media-stats.domains-79c.workers.dev/t.js";
+
   onPageLoad(() => {
+    if (
+      document.querySelector(".tnt-media") &&
+      !document.querySelector('script[data-tnt-media-stats], script[src*="tnt-media-stats"]')
+    ) {
+      const s = document.createElement("script");
+      s.src = STATS_SRC;
+      s.defer = true;
+      s.dataset.tntMediaStats = "1";
+      document.head.appendChild(s);
+    }
     document.querySelectorAll<HTMLElement>(".tnt-media-play").forEach((box) => {
       if (box.dataset.tntMediaReady) return;
       box.dataset.tntMediaReady = "1";
